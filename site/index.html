@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wfview translations</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-row">
+      <h1>wfview translations</h1>
+      <label class="lang">
+        <span class="sr-only">Language</span>
+        <select id="lang" aria-label="Language"><option>Loading…</option></select>
+      </label>
+      <div class="progress" id="progress" hidden>
+        <div class="meter"><div class="meter-fill" id="meter"></div></div>
+        <span id="progress-text"></span>
+      </div>
+      <div class="actions">
+        <button type="button" id="import-btn" title="Load a .ts file you exported earlier">Import…</button>
+        <button type="button" id="export-btn" class="primary" title="Download the translation file (Ctrl+S)">Export</button>
+        <button type="button" id="help-btn" class="icon" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+      </div>
+      <input type="file" id="import-file" accept=".ts,application/xml,text/xml" hidden>
+    </div>
+    <div class="bar-row filters" id="filters" hidden>
+      <input type="search" id="search" placeholder="Search source, translation, notes…  ( / )" aria-label="Search">
+      <select id="status-filter" aria-label="Status filter">
+        <option value="all">All strings</option>
+        <option value="todo">To do (untranslated or needs review)</option>
+        <option value="untranslated">Untranslated</option>
+        <option value="review">Needs review</option>
+        <option value="done">Done</option>
+        <option value="changed">Changed by me</option>
+        <option value="warn">With warnings</option>
+      </select>
+      <select id="context-filter" aria-label="Context filter"><option value="">All contexts</option></select>
+      <label class="check"><input type="checkbox" id="show-obsolete"> Show removed strings</label>
+      <span class="hint" id="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> done &amp; next · <kbd>Enter</kbd> next · <kbd>Esc</kbd> undo · <kbd>?</kbd> all keys</span>
+    </div>
+  </header>
+
+  <main>
+    <p class="empty" id="loading">Loading translations…</p>
+    <table class="grid" id="grid" hidden>
+      <colgroup><col class="c-src"><col class="c-tr"><col class="c-st"><col class="c-cm"></colgroup>
+      <thead>
+        <tr><th>Original (English)</th><th>Translation</th><th>Status</th><th>Translator note</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="no-match" hidden>No strings match this filter.</p>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">Keyboard shortcuts</h2>
+    <p class="muted">Clicking or moving into a box selects its text, so you can type straight over it.</p>
+    <h3>In a translation box</h3>
+    <dl class="keys">
+      <dt><kbd>Ctrl</kbd>+<kbd>Enter</kbd></dt><dd>Mark done and jump to the next string that still needs work</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Next box (inserts a line break instead when the original has more than one line)</dd>
+      <dt><kbd>Shift</kbd>+<kbd>Enter</kbd></dt><dd>Insert a line break</dd>
+      <dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Next / previous box</dd>
+      <dt><kbd>Alt</kbd>+<kbd>↓</kbd> / <kbd>Alt</kbd>+<kbd>↑</kbd></dt><dd>Next / previous string</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></dt><dd>Skip to the next string that needs work without marking this one done</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>B</kbd></dt><dd>Copy the original text into the box</dd>
+      <dt><kbd>Alt</kbd>+<kbd>R</kbd></dt><dd>Toggle “needs review”</dd>
+      <dt><kbd>Alt</kbd>+<kbd>M</kbd></dt><dd>Go to the translator note (press again, <kbd>Enter</kbd> or <kbd>Esc</kbd> to return)</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Undo your changes to this string since you entered it; press again to leave the box</dd>
+    </dl>
+    <h3>Anywhere else</h3>
+    <dl class="keys">
+      <dt><kbd>/</kbd></dt><dd>Search (<kbd>Enter</kbd> jumps to the first match, <kbd>Esc</kbd> clears)</dd>
+      <dt><kbd>n</kbd></dt><dd>Next string that needs work</dd>
+      <dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Next / previous string</dd>
+      <dt><kbd>Enter</kbd> or <kbd>i</kbd></dt><dd>Go back to the last string you were on</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>Export the translation file</dd>
+      <dt><kbd>?</kbd></dt><dd>This help</dd>
+    </dl>
+    <form method="dialog"><button class="primary" autofocus>Close</button></form>
+  </dialog>
+
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <h2 id="export-title">Translation exported</h2>
+    <p id="export-file-line"></p>
+    <ol class="steps">
+      <li>Find the downloaded file (usually in your Downloads folder).</li>
+      <li id="export-send-line"></li>
+      <li>Your work is also saved in this browser, so you can come back and keep going.</li>
+    </ol>
+    <label class="field"><span>How should we credit you? <span class="muted">(optional)</span></span>
+      <input type="text" id="credit-name" autocomplete="name" placeholder="Name and/or callsign">
+    </label>
+    <label class="field">Summary to paste into your email
+      <textarea id="export-summary" rows="7" readonly></textarea>
+    </label>
+    <div class="dialog-actions">
+      <button type="button" id="copy-summary">Copy summary</button>
+      <a id="mailto" class="button" hidden>Compose email</a>
+      <form method="dialog"><button class="primary">Done</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

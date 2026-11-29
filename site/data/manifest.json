@@ -1,0 +1,230 @@
+{
+  "upstream": {
+    "repo": "wf-group/wfview",
+    "ref": "main",
+    "sha": "c0b47bf9b1f799e6806788daf439f70480707d33",
+    "date": "2026-11-29T10:50:23-08:00"
+  },
+  "files": [
+    {
+      "file": "wfview_cs.ts",
+      "code": "cs",
+      "language": "cs_CZ",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 3
+    },
+    {
+      "file": "wfview_cs_CZ.ts",
+      "code": "cs_CZ",
+      "language": "cs_CZ",
+      "total": 1367,
+      "finished": 739,
+      "unfinished": 628,
+      "obsolete": 502,
+      "pluralForms": 3
+    },
+    {
+      "file": "wfview_de.ts",
+      "code": "de",
+      "language": "de_DE",
+      "total": 1367,
+      "finished": 1100,
+      "unfinished": 267,
+      "obsolete": 82,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_en.ts",
+      "code": "en",
+      "language": "en_US",
+      "total": 1367,
+      "finished": 711,
+      "unfinished": 656,
+      "obsolete": 81,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_en_GB.ts",
+      "code": "en_GB",
+      "language": "en_GB",
+      "total": 1367,
+      "finished": 711,
+      "unfinished": 656,
+      "obsolete": 90,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_en_US.ts",
+      "code": "en_US",
+      "language": "en_US",
+      "total": 1367,
+      "finished": 0,
+      "unfinished": 1367,
+      "obsolete": 0,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_es.ts",
+      "code": "es",
+      "language": "es_ES",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_es_ES.ts",
+      "code": "es_ES",
+      "language": "es_ES",
+      "total": 1367,
+      "finished": 735,
+      "unfinished": 632,
+      "obsolete": 870,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_es_MX.ts",
+      "code": "es_MX",
+      "language": "es_MX",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_fr.ts",
+      "code": "fr",
+      "language": "fr_FR",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_it.ts",
+      "code": "it",
+      "language": "it_IT",
+      "total": 1367,
+      "finished": 739,
+      "unfinished": 628,
+      "obsolete": 82,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_ja.ts",
+      "code": "ja",
+      "language": "ja",
+      "total": 1367,
+      "finished": 741,
+      "unfinished": 626,
+      "obsolete": 654,
+      "pluralForms": 1
+    },
+    {
+      "file": "wfview_nl.ts",
+      "code": "nl",
+      "language": "nl_NL",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_nl_BE.ts",
+      "code": "nl_BE",
+      "language": "nl_BE",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_nl_NL.ts",
+      "code": "nl_NL",
+      "language": "nl_NL",
+      "total": 1367,
+      "finished": 739,
+      "unfinished": 628,
+      "obsolete": 515,
+      "pluralForms": 2
+    },
+    {
+      "file": "wfview_pl.ts",
+      "code": "pl",
+      "language": "pl_PL",
+      "total": 1367,
+      "finished": 739,
+      "unfinished": 628,
+      "obsolete": 304,
+      "pluralForms": 3
+    },
+    {
+      "file": "wfview_tr.ts",
+      "code": "tr",
+      "language": "tr_TR",
+      "total": 1367,
+      "finished": 735,
+      "unfinished": 632,
+      "obsolete": 636,
+      "pluralForms": 1
+    },
+    {
+      "file": "wfview_uk.ts",
+      "code": "uk",
+      "language": "uk_UA",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 3
+    },
+    {
+      "file": "wfview_zh.ts",
+      "code": "zh",
+      "language": "zh_CN",
+      "total": 1367,
+      "finished": 98,
+      "unfinished": 1269,
+      "obsolete": 13,
+      "pluralForms": 1
+    },
+    {
+      "file": "wfview_zh_CN.ts",
+      "code": "zh_CN",
+      "language": "zh_CN",
+      "total": 1367,
+      "finished": 738,
+      "unfinished": 629,
+      "obsolete": 550,
+      "pluralForms": 1
+    },
+    {
+      "file": "wfview_zh_HK.ts",
+      "code": "zh_HK",
+      "language": "zh_HK",
+      "total": 1367,
+      "finished": 97,
+      "unfinished": 1270,
+      "obsolete": 13,
+      "pluralForms": 1
+    },
+    {
+      "file": "wfview_zh_TW.ts",
+      "code": "zh_TW",
+      "language": "zh_TW",
+      "total": 1367,
+      "finished": 739,
+      "unfinished": 628,
+      "obsolete": 95,
+      "pluralForms": 1
+    }
+  ]
+}

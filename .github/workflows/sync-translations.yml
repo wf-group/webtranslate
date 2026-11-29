@@ -1,0 +1,95 @@
+name: Sync translations from wfview
+
+# Run by hand from the Actions tab: pulls translations/*.ts from wfview,
+# rebuilds the manifest, commits if anything changed, then redeploys Pages.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: wfview branch, tag or commit to pull from
+        required: true
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-translations
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    env:
+      UPSTREAM_REPO: wf-group/wfview
+      UPSTREAM_REF: ${{ inputs.ref }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch wfview translations
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ inputs.ref }}
+          path: upstream
+          sparse-checkout: translations
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Copy files and rebuild manifest
+        run: |
+          shopt -s nullglob
+          files=(upstream/translations/*.ts)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No .ts files found in $UPSTREAM_REPO@$UPSTREAM_REF/translations"
+            exit 1
+          fi
+          rm -f site/data/translations/*.ts
+          cp "${files[@]}" site/data/translations/
+          node tools/build-manifest.mjs \
+            --repo "$UPSTREAM_REPO" \
+            --ref "$UPSTREAM_REF" \
+            --sha "$(git -C upstream rev-parse HEAD)" \
+            --date "$(git -C upstream log -1 --format=%cI)"
+          rm -rf upstream
+
+      - name: Test
+        run: node --test 'tests/*.test.mjs'
+
+      - name: Commit
+        id: commit
+        run: |
+          git add -A site/data
+          if git diff --cached --quiet; then
+            echo "Translations already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            short=$(jq -r '.upstream.sha[0:9]' site/data/manifest.json)
+            git commit -m "Sync translations from $UPSTREAM_REPO@$short ($UPSTREAM_REF)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat HEAD~1 -- site/data >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # A push made with GITHUB_TOKEN does not trigger other workflows,
+  # so deploy explicitly from the commit just made.
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.sync.outputs.sha }}
