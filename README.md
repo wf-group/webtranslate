@@ -64,7 +64,7 @@ straight over it.
 | `Alt+↓` / `Alt+↑` | Next / previous string |
 | `Ctrl+Shift+Enter` | Skip to the next string that needs work |
 | `Ctrl+B` | Copy the original text into the box |
-| `Alt+R` | Toggle "needs review" |
+| `Alt+R` | Switch between "Done" and "Needs review" |
 | `Alt+M` | Jump to / back from the translator note |
 | `Esc` | Undo changes to this string; again to leave the box |
 | `/` | Search (`Enter` jumps to the first match) |

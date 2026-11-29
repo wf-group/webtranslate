@@ -197,11 +197,27 @@ textarea::selection { background: color-mix(in srgb, var(--accent) 35%, transpar
   border-radius: 99px;
   margin-bottom: 0.35rem;
 }
-.badge.done { color: var(--done); background: var(--done-bg); }
-.badge.review { color: var(--review); background: var(--review-bg); }
+.badge.edited { color: var(--changed); background: color-mix(in srgb, var(--changed) 14%, transparent); }
 .badge.untranslated { color: var(--untr); background: var(--untr-bg); }
 .badge.obsolete { color: var(--muted); background: var(--bg); }
-.check.small { font-size: 0.82rem; color: var(--muted); }
+
+.state-group { display: grid; gap: 0.2rem; }
+.state-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.state-opt input { margin: 0; cursor: inherit; }
+.state-opt.done:has(input:checked) { color: var(--done); background: var(--done-bg); font-weight: 600; }
+.state-opt.review:has(input:checked) { color: var(--review); background: var(--review-bg); font-weight: 600; }
+.state-opt:has(input:disabled) { opacity: 0.5; cursor: default; }
+.state-opt.done input { accent-color: var(--done); }
+.state-opt.review input { accent-color: var(--review); }
 .revert { display: block; margin-top: 0.3rem; font-size: 0.82rem; }
 .revert[hidden] { display: none; }
 
@@ -256,5 +272,6 @@ dialog form[method="dialog"]:only-of-type:last-child { text-align: right; margin
   tr.msg td { border-bottom: 0; padding-block: 0.3rem; }
   tr.msg td.st { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
   .revert { margin: 0; }
+  .state-group { grid-auto-flow: column; }
   .hint { display: none; }
 }

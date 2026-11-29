@@ -31,7 +31,6 @@ function statusOf(st) {
   if (st.forms.every((f) => f === '')) return 'untranslated';
   return st.unfinished ? 'review' : 'done';
 }
-const STATUS_LABEL = { untranslated: 'Untranslated', review: 'Needs review', done: 'Done' };
 
 function makeRow(m) {
   const editable = !isObsolete(m);
@@ -138,7 +137,10 @@ function rowHtml(r) {
 <td class="src"><div class="srctext" lang="en">${showWhitespace(m.source)}</div>${meta.join('')}${loc}</td>
 <td class="tr">${boxes}<ul class="warn"></ul></td>
 <td class="st">${ro ? '<span class="badge obsolete">Removed</span>' : `<span class="badge"></span>
-<label class="check small"><input type="checkbox" class="review" tabindex="-1"> Needs review</label>
+<div class="state-group" role="radiogroup" aria-label="Status">
+<label class="state-opt done"><input type="radio" class="state" name="st-${m.index}" value="done" tabindex="-1"> Done</label>
+<label class="state-opt review"><input type="radio" class="state" name="st-${m.index}" value="review" tabindex="-1"> Needs review</label>
+</div>
 <button type="button" class="revert link" tabindex="-1" title="Restore the upstream version of this string">Revert</button>`}</td>
 <td class="cm"><textarea class="c" rows="1" dir="auto" tabindex="-1" placeholder="${ro ? '' : 'Note for the maintainers'}" aria-label="Translator note"${ro ? ' readonly' : ''}>${esc(r.cur.comment)}</textarea></td>
 </tr>`;
@@ -153,11 +155,14 @@ function updateRowUI(r) {
   r.el.classList.toggle('has-warn', r.warnings.length > 0);
   r.el.dataset.status = st;
   const badge = r.el.querySelector('.badge');
-  badge.className = `badge ${st}`;
-  badge.textContent = STATUS_LABEL[st] + (changed ? ' · edited' : '');
-  const cb = r.el.querySelector('.review');
-  cb.checked = r.cur.unfinished;
-  cb.disabled = st === 'untranslated';
+  const untranslated = st === 'untranslated';
+  badge.className = `badge ${untranslated ? 'untranslated' : 'edited'}`;
+  badge.textContent = untranslated ? `Untranslated${changed ? ' · edited' : ''}` : 'Edited';
+  badge.hidden = !untranslated && !changed;
+  for (const radio of r.el.querySelectorAll('input.state')) {
+    radio.checked = !untranslated && radio.value === (r.cur.unfinished ? 'review' : 'done');
+    radio.disabled = untranslated;
+  }
   r.el.querySelector('.revert').hidden = !changed;
   r.el.querySelector('.warn').innerHTML = r.warnings.map((w) => `<li>${esc(w)}</li>`).join('');
 }
@@ -415,9 +420,9 @@ function wireGrid() {
   });
 
   tbody.addEventListener('change', (e) => {
-    if (!e.target.classList.contains('review')) return;
+    if (!e.target.classList.contains('state')) return;
     const r = rowOf(e.target);
-    r.cur.unfinished = e.target.checked;
+    r.cur.unfinished = e.target.value === 'review';
     r.touched = true;
     edited(r);
   });
