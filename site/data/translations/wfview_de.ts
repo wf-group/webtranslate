@@ -1295,7 +1295,8 @@ Use %1 for sequence number.</source>
     <message>
         <location filename="../qml/LanguageChooser.qml" line="95"/>
         <source>Automatic (detected language is %1)</source>
-        <translation type="unfinished">Automatisch (erkannte Sprache ist %1)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Automatisch (erkannte Sprache ist %1)</translation>
     </message>
     <message>
         <location filename="../qml/LanguageChooser.qml" line="96"/>
@@ -1310,7 +1311,8 @@ Use %1 for sequence number.</source>
     <message>
         <location filename="../qml/LanguageChooser.qml" line="113"/>
         <source>Language:</source>
-        <translation type="unfinished">Sprache:</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Sprache:</translation>
     </message>
     <message>
         <location filename="../qml/LanguageChooser.qml" line="114"/>
@@ -1326,7 +1328,8 @@ Use %1 for sequence number.</source>
     <message>
         <location filename="../qml/LanguageChooser.qml" line="147"/>
         <source>Language</source>
-        <translation type="unfinished">Sprache</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Sprache</translation>
     </message>
 </context>
 <context>
@@ -1574,12 +1577,13 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="799"/>
         <source>S+Power</source>
-        <translation type="unfinished">S+Power</translation>
+        <translation>S+Ausgangsleistung</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="821"/>
         <source>Debug Window</source>
-        <translation type="unfinished">Debug-Fenster</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Debug-Fenster</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="826"/>
@@ -1589,22 +1593,26 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="827"/>
         <source>Open Settings</source>
-        <translation type="unfinished">Einstellungen öffnen</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Einstellungen öffnen</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="828"/>
         <source>Toggle Fullscreen</source>
-        <translation type="unfinished">Vollbildmodus umschalten</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Vollbildmodus umschalten</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="829"/>
         <source>Quit wfview</source>
-        <translation type="unfinished">wfview beenden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>wfview beenden</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="830"/>
         <source>Close Window</source>
-        <translation type="unfinished">Fenster schließen</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Fenster schließen</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="831"/>
@@ -1629,7 +1637,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="835"/>
         <source>Enter Frequency</source>
-        <translation type="unfinished">Frequenz eingeben</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Frequenz eingeben</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="898"/>
@@ -1639,7 +1648,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="899"/>
         <source>CI-V command bytes, e.g. 0x14 0x0A 0x01 0x28</source>
-        <translation type="unfinished">CI-V-Befehlsbytes, z. B. 0x14 0x0A 0x01 0x28</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>CI-V-Befehlsbytes, z. B. 0x14 0x0A 0x01 0x28</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="916"/>
@@ -1651,7 +1661,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
         <location filename="../src/MainController.cpp" line="916"/>
         <location filename="../src/MainController.cpp" line="917"/>
         <source>General</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Allgemein</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="917"/>
@@ -1673,12 +1684,14 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="921"/>
         <source>Receive (PTT off)</source>
-        <translation type="unfinished">Empfangen (PTT aus)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Empfangen (PTT aus)</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="922"/>
         <source>Toggle PTT</source>
-        <translation type="unfinished">PTT umschalten</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>PTT umschalten</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="925"/>
@@ -1689,7 +1702,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
         <location filename="../src/MainController.cpp" line="925"/>
         <location filename="../src/MainController.cpp" line="927"/>
         <source>Restore</source>
-        <translation type="unfinished">Wiederherstellen</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Wiederherstellen</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="927"/>
@@ -1719,7 +1733,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="959"/>
         <source>Antenna number, e.g. 2</source>
-        <translation type="unfinished">Antennennummer, z. B. 2</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Antennennummer, z. B. 2</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="961"/>
@@ -1749,7 +1764,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="971"/>
         <source>Value, or blank to send the command alone</source>
-        <translation type="unfinished">Wert angeben oder leer lassen, um den Befehl allein zu senden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Wert angeben oder leer lassen, um den Befehl allein zu senden</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="972"/>
@@ -1759,7 +1775,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="1099"/>
         <source>unknown command</source>
-        <translation type="unfinished">unbekannter Befehl</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>unbekannter Befehl</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="1111"/>
@@ -1831,7 +1848,8 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="1365"/>
         <source>empty command</source>
-        <translation type="unfinished">leerer Befehl</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>leerer Befehl</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="1731"/>
@@ -1851,7 +1869,7 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="2774"/>
         <source>Invalid repeater offset</source>
-        <translation>Ungültige Relaisablage</translation>
+        <translation>Ungültiger Repeater-Offset</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="2789"/>
@@ -1877,17 +1895,20 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="4102"/>
         <source>Disabled</source>
-        <translation type="unfinished">Deaktiviert</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Deaktiviert</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4105"/>
         <source>Running</source>
-        <translation type="unfinished">Läuft</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Läuft</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4107"/>
         <source>Not running: %1</source>
-        <translation type="unfinished">Läuft nicht: %1</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Läuft nicht: %1</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4108"/>
@@ -1902,12 +1923,14 @@ Bei Icom-Funkgeräten geben Sie die Befehlsbytes hexadezimal ein, z. B. 0x14 0x0
     <message>
         <location filename="../src/MainController.cpp" line="4113"/>
         <source>Not running: waiting for the radio to be connected</source>
-        <translation type="unfinished">Läuft nicht: Warte auf die Verbindung zum Funkgerät</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Läuft nicht: Warte auf die Verbindung zum Funkgerät</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4114"/>
         <source>Not running: waiting for the radio to be identified</source>
-        <translation type="unfinished">Läuft nicht: Warte darauf, dass das Funkgerät identifiziert wird</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Läuft nicht: Warte darauf, dass das Funkgerät identifiziert wird</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4409"/>
@@ -1921,17 +1944,20 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="4574"/>
         <source>Connecting...</source>
-        <translation type="unfinished">Verbindung wird hergestellt...</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Verbindung wird hergestellt...</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4575"/>
         <source>Connected, no traffic</source>
-        <translation type="unfinished">Verbunden, kein Datenverkehr</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Verbunden, kein Datenverkehr</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4576"/>
         <source>Connected, traffic received</source>
-        <translation type="unfinished">Verbunden, Datenverkehr empfangen</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Verbunden, Datenverkehr empfangen</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4577"/>
@@ -1941,7 +1967,8 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="4578"/>
         <source>Not connected</source>
-        <translation type="unfinished">Nicht verbunden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Nicht verbunden</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4960"/>
@@ -1959,27 +1986,32 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="4970"/>
         <source>That port isn&apos;t present on this computer. The radio may be off, unplugged, or connected to a different port.</source>
-        <translation type="unfinished">Dieser Anschluss ist an diesem Computer nicht vorhanden. Das Funkgerät ist möglicherweise ausgeschaltet, nicht angeschlossen oder an einen anderen Anschluss angeschlossen.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Dieser Anschluss ist an diesem Computer nicht vorhanden. Das Funkgerät ist möglicherweise ausgeschaltet, nicht angeschlossen oder an einen anderen Anschluss angeschlossen.</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4976"/>
         <source>This user does not have permission to use the port. Add your user to the group that owns the port (usually dialout or uucp), then log out and back in.</source>
-        <translation type="unfinished">Dieser Benutzer hat keine Berechtigung zur Nutzung des Ports. Fügen Sie Ihren Benutzer der Gruppe hinzu, der der Port gehört (normalerweise dialout oder uucp), und melden Sie sich anschließend ab und wieder an.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Dieser Benutzer hat keine Berechtigung zur Nutzung des Ports. Fügen Sie Ihren Benutzer der Gruppe hinzu, der der Port gehört (normalerweise dialout oder uucp), und melden Sie sich anschließend ab und wieder an.</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="4980"/>
         <source>This user does not have permission to use the port.</source>
-        <translation type="unfinished">Dieser Benutzer hat keine Berechtigung, den Port zu benutzen.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Dieser Benutzer hat keine Berechtigung, den Port zu benutzen.</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5191"/>
         <source>audio output device (speaker/headphones)</source>
-        <translation type="unfinished">Audioausgabegerät (Lautsprecher/Kopfhörer)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Audioausgabegerät (Lautsprecher/Kopfhörer)</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5194"/>
         <source>audio input device (microphone)</source>
-        <translation type="unfinished">Audioeingabegerät (Mikrofon)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Audioeingabegerät (Mikrofon)</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5197"/>
@@ -1994,12 +2026,14 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="5203"/>
         <source>audio input device</source>
-        <translation type="unfinished">Audioeingabegerät</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Audioeingabegerät</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5203"/>
         <source>audio output device</source>
-        <translation type="unfinished">Audioausgabegerät</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Audioausgabegerät</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5210"/>
@@ -2024,7 +2058,8 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="5233"/>
         <source>Reason: %1</source>
-        <translation type="unfinished">Grund: %1</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Grund: %1</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5235"/>
@@ -2034,7 +2069,8 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="5237"/>
         <source>The device may be in use by another program, or may not support the required audio format.</source>
-        <translation type="unfinished">Das Gerät wird möglicherweise von einem anderen Programm verwendet oder unterstützt das erforderliche Audioformat nicht.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Das Gerät wird möglicherweise von einem anderen Programm verwendet oder unterstützt das erforderliche Audioformat nicht.</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5265"/>
@@ -2044,7 +2080,8 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="5266"/>
         <source>wfview cannot use the serial port for connecting to the radio.</source>
-        <translation type="unfinished">wfview kann die serielle Schnittstelle nicht zur Verbindung mit dem Funkgerät verwenden.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>wfview kann die serielle Schnittstelle nicht zur Verbindung mit dem Funkgerät verwenden.</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="5269"/>
@@ -2079,12 +2116,14 @@ Es ist kein TCP-Cluster-Server ausgewählt.
     <message>
         <location filename="../src/MainController.cpp" line="7819"/>
         <source>%1 (no rig files)</source>
-        <translation type="unfinished">%1 (keine Rig-Dateien)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>%1 (keine Rig-Dateien)</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="7820"/>
         <source>%1 (folder not found)</source>
-        <translation type="unfinished">%1 (Ordner nicht gefunden)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>%1 (Ordner nicht gefunden)</translation>
     </message>
     <message>
         <location filename="../src/MainController.cpp" line="7836"/>
@@ -2127,22 +2166,26 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="263"/>
         <source>Style</source>
-        <translation type="unfinished">Stil</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Stil</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="270"/>
         <source>Modern</source>
-        <translation type="unfinished">Modern</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Modern</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="271"/>
         <source>Analog</source>
-        <translation type="unfinished">Analog</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Analog</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="272"/>
         <source>Analog Cream</source>
-        <translation type="unfinished">Analog Cream</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Analoge Creme</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="273"/>
@@ -2152,7 +2195,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="274"/>
         <source>LCD Arc</source>
-        <translation type="unfinished">LCD Arc</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>LCD Arc</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="438"/>
@@ -2167,7 +2211,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="480"/>
         <source>Always save</source>
-        <translation type="unfinished">Immer speichern</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Immer speichern</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="489"/>
@@ -2198,22 +2243,25 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="574"/>
         <source>Enter Frequency</source>
-        <translation type="unfinished">Frequenz eingeben</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Frequenz eingeben</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="661"/>
         <source>Enter desired frequency</source>
-        <translation type="unfinished">Geben Sie die gewünschte Frequenz ein</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Geben Sie die gewünschte Frequenz ein</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="683"/>
         <source>Go</source>
-        <translation>Los</translation>
+        <translation>Starten</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1048"/>
         <source>Serial port problem</source>
-        <translation type="unfinished">Problem mit der seriellen Schnittstelle</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Problem mit der seriellen Schnittstelle</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1112"/>
@@ -2226,7 +2274,8 @@ Durchsuchte Speicherorte:
         <location filename="../qml/MainWindow.qml" line="1123"/>
         <location filename="../qml/MainWindow.qml" line="1168"/>
         <source>Welcome to wfview version 3</source>
-        <translation type="unfinished">Willkommen bei wfview Version 3</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Willkommen bei wfview Version 3</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1176"/>
@@ -2236,27 +2285,32 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="1183"/>
         <source>Once you have verified your settings, press &apos;Save Settings&apos; to disable this note</source>
-        <translation type="unfinished">Nachdem Sie Ihre Einstellungen überprüft haben, drücken Sie auf „Einstellungen speichern“, um diesen Hinweis zu deaktivieren</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Nachdem Sie Ihre Einstellungen überprüft haben, drücken Sie auf „Einstellungen speichern“, um diesen Hinweis zu deaktivieren</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1194"/>
         <source>Ok</source>
-        <translation type="unfinished">OK</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1208"/>
         <source>Rig files not found</source>
-        <translation type="unfinished">Rig-Dateien nicht gefunden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Rig-Dateien nicht gefunden</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1249"/>
         <source>wfview could not find any rig files.</source>
-        <translation type="unfinished">wfview konnte keine Rig-Dateien finden.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>wfview konnte keine Rig-Dateien finden.</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1278"/>
         <source>Audio device problem</source>
-        <translation type="unfinished">Problem mit dem Audiogerät</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Problem mit dem Audiogerät</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1357"/>
@@ -2266,12 +2320,14 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="1371"/>
         <source>Suppress this warning</source>
-        <translation type="unfinished">Diese Warnung unterdrücken</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Diese Warnung unterdrücken</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1373"/>
         <source>Can be turned back on in Settings → User Interface → Other.</source>
-        <translation type="unfinished">Kann unter Einstellungen → Benutzeroberfläche → Sonstiges wieder aktiviert werden.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Kann unter Einstellungen → Benutzeroberfläche → Sonstiges wieder aktiviert werden.</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="1386"/>
@@ -2292,7 +2348,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="2072"/>
         <source>Disconnected</source>
-        <translation type="unfinished">Getrennt</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Getrennt</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2141"/>
@@ -2320,7 +2377,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="2284"/>
         <source>Hz</source>
-        <translation type="unfinished">Hz</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Hz</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2351"/>
@@ -2365,7 +2423,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="2496"/>
         <source>Tune</source>
-        <translation>Abstimmen</translation>
+        <translation>Frequenz anpassen</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2503"/>
@@ -2384,7 +2442,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="2518"/>
         <source>Memories</source>
-        <translation>Speicher</translation>
+        <translation>Speicherkanäle</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2574"/>
@@ -2404,22 +2462,22 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="2600"/>
         <source>Split</source>
-        <translation>Split</translation>
+        <translation>Aufspaltungsfrequenzen</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2612"/>
         <source>Main/Sub</source>
-        <translation>Main/Sub</translation>
+        <translation>Haupt/Neben</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2618"/>
         <source>Main&lt;&gt;Sub</source>
-        <translation>Main&lt;&gt;Sub</translation>
+        <translation>Haupt&lt;&gt;Neben</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2624"/>
         <source>Main=Sub</source>
-        <translation>Main=Sub</translation>
+        <translation>Haupt=Neben</translation>
     </message>
     <message>
         <source>Other Controls</source>
@@ -2473,12 +2531,13 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="181"/>
         <source>No calibration found</source>
-        <translation type="unfinished">Keine Kalibrierung gefunden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Keine Kalibrierung gefunden</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="210"/>
         <source>Double-click or right-click to add meter</source>
-        <translation>Doppel- oder Rechtsklick, um ein Instrument hinzuzufügen</translation>
+        <translation>Doppel- oder Rechtsklicken, um einen Zähler hinzuzufügen.</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2535"/>
@@ -2488,7 +2547,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MainWindow.qml" line="2708"/>
         <source>Log</source>
-        <translation>Protokoll</translation>
+        <translation>Protokollliste</translation>
     </message>
     <message>
         <location filename="../qml/MainWindow.qml" line="2716"/>
@@ -2708,22 +2767,26 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="32"/>
         <source>S+Power</source>
-        <translation type="unfinished">S+Power</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>S+Power</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="33"/>
         <source>SWR</source>
-        <translation type="unfinished">SWR</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>SWR</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="34"/>
         <source>ALC</source>
-        <translation type="unfinished">ALC</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>ALC</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="35"/>
         <source>Compression</source>
-        <translation type="unfinished">Kompression</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Kompression</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="36"/>
@@ -2738,17 +2801,19 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="41"/>
         <source>Modern</source>
-        <translation type="unfinished">Modern</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Modern</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="42"/>
         <source>Analog</source>
-        <translation type="unfinished">Analog</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Analog</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="43"/>
         <source>Analog Cream</source>
-        <translation type="unfinished">Analog Cream</translation>
+        <translation>Analog Creme</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="44"/>
@@ -2758,22 +2823,26 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="45"/>
         <source>LCD Arc</source>
-        <translation type="unfinished">LCD Arc</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>LCD Arc</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="74"/>
         <source>Primary</source>
-        <translation type="unfinished">Primär</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Primär</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="75"/>
         <source>Secondary</source>
-        <translation type="unfinished">Sekundär</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Sekundär</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="120"/>
         <source>Style</source>
-        <translation type="unfinished">Stil</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Stil</translation>
     </message>
     <message>
         <location filename="../qml/MeterChoiceMenu.qml" line="143"/>
@@ -2786,7 +2855,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../src/MeterItem.cpp" line="157"/>
         <source>Double-click to set meter</source>
-        <translation>Doppelklicken, um das Instrument festzulegen</translation>
+        <translation>Doppelklicken, um den Zähler einzustellen</translation>
     </message>
 </context>
 <context>
@@ -2794,7 +2863,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MeterPanel.qml" line="168"/>
         <source>No calibration found</source>
-        <translation type="unfinished">Keine Kalibrierung gefunden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Keine Kalibrierung gefunden</translation>
     </message>
     <message>
         <location filename="../qml/MeterPanel.qml" line="230"/>
@@ -2807,12 +2877,12 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/MeterPopoutWindow.qml" line="44"/>
         <source>Meter</source>
-        <translation>Instrument</translation>
+        <translation>Zähler</translation>
     </message>
     <message>
         <location filename="../qml/MeterPopoutWindow.qml" line="107"/>
         <source>MAIN</source>
-        <translation>MAIN</translation>
+        <translation>HAUPT</translation>
     </message>
     <message>
         <location filename="../qml/MeterPopoutWindow.qml" line="129"/>
@@ -2825,22 +2895,26 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../src/commhandler.cpp" line="11"/>
         <source>The serial port was not created.</source>
-        <translation type="unfinished">Die serielle Schnittstelle wurde nicht erstellt.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Die serielle Schnittstelle wurde nicht erstellt.</translation>
     </message>
     <message>
         <location filename="../src/commhandler.cpp" line="16"/>
         <source>Permission denied, or the port is already in use by another program.</source>
-        <translation type="unfinished">Zugriff verweigert, oder der Port wird bereits von einem anderen Programm verwendet.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Zugriff verweigert, oder der Port wird bereits von einem anderen Programm verwendet.</translation>
     </message>
     <message>
         <location filename="../src/commhandler.cpp" line="18"/>
         <source> Your user may need to be in the group that owns the port (usually dialout or uucp).</source>
-        <translation type="unfinished"> Ihr Benutzer muss möglicherweise Mitglied der Gruppe sein, der der Port gehört (normalerweise dialout oder uucp).</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation> Ihr Benutzer muss möglicherweise Mitglied der Gruppe sein, der der Port gehört (normalerweise dialout oder uucp).</translation>
     </message>
     <message>
         <location filename="../src/commhandler.cpp" line="22"/>
         <source>That port is not present. The radio may be off, unplugged, or connected to a different port.</source>
-        <translation type="unfinished">Dieser Anschluss ist nicht vorhanden. Das Funkgerät ist möglicherweise ausgeschaltet, nicht angeschlossen oder an einen anderen Anschluss angeschlossen.</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Dieser Anschluss ist nicht vorhanden. Das Funkgerät ist möglicherweise ausgeschaltet, nicht angeschlossen oder an einen anderen Anschluss angeschlossen.</translation>
     </message>
     <message>
         <location filename="../src/commhandler.cpp" line="25"/>
@@ -2855,7 +2929,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../src/commhandler.cpp" line="34"/>
         <source> (System message: %1)</source>
-        <translation type="unfinished"> (Systemmeldung: %1)</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation> (Systemmeldung: %1)</translation>
     </message>
 </context>
 <context>
@@ -2954,12 +3029,12 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="730"/>
         <source>Custom Edge</source>
-        <translation>Eigener Fix-Bereich</translation>
+        <translation>Individuelle Kante</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="737"/>
         <source>To Fixed</source>
-        <translation>In Fix-Modus</translation>
+        <translation>Zum festen Modus</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="746"/>
@@ -2992,7 +3067,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="200"/>
         <source>No calibration found</source>
-        <translation type="unfinished">Keine Kalibrierung gefunden</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Keine Kalibrierung gefunden</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="489"/>
@@ -3007,12 +3083,14 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="538"/>
         <source>A</source>
-        <translation type="unfinished">A</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>A</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="546"/>
         <source>B</source>
-        <translation type="unfinished">B</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="689"/>
@@ -3027,17 +3105,19 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="721"/>
         <source>Fixed edge range</source>
-        <translation>Fix-Bereich (Eckfrequenzen)</translation>
+        <translation>Fester Randbereich</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="769"/>
         <source>Operating mode</source>
-        <translation type="unfinished">Betriebsart</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Betriebsart</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="785"/>
         <source>Data mode</source>
-        <translation type="unfinished">Datenmodus</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Datenmodus</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="801"/>
@@ -3047,7 +3127,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="818"/>
         <source>Filter shape</source>
-        <translation type="unfinished">Filterform</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Filterform</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="834"/>
@@ -3112,7 +3193,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="1432"/>
         <source>Theme</source>
-        <translation>Design</translation>
+        <translation>Thema</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="1456"/>
@@ -3172,7 +3253,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="1741"/>
         <source>AF Gain</source>
-        <translation>NF-Verstärkung</translation>
+        <translation>Audio-Verstärkung</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="1768"/>
@@ -3182,7 +3263,7 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="1796"/>
         <source>Attenuator</source>
-        <translation>Abschwächer</translation>
+        <translation>Dämpfungsglied</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="1994"/>
@@ -3212,12 +3293,12 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="2387"/>
         <source>Edge to replace:</source>
-        <translation>Zu ersetzender Fix-Bereich:</translation>
+        <translation>Zu ersetzende Kante:</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="2408"/>
         <source>Custom Fixed Edge</source>
-        <translation>Eigener Fix-Bereich</translation>
+        <translation>spezielle feste Kante</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="2428"/>
@@ -3237,7 +3318,8 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="2434"/>
         <source>End is above %1 MHz</source>
-        <translation type="unfinished">Das Ende liegt über %1 MHz</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Das Ende liegt über %1 MHz</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="2438"/>
@@ -3252,12 +3334,14 @@ Durchsuchte Speicherorte:
     <message>
         <location filename="../qml/Receiver.qml" line="2483"/>
         <source>Start frequency (MHz):</source>
-        <translation type="unfinished">Startfrequenz (MHz):</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Startfrequenz (MHz):</translation>
     </message>
     <message>
         <location filename="../qml/Receiver.qml" line="2496"/>
         <source>End frequency (MHz):</source>
-        <translation type="unfinished">Endfrequenz (MHz):</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Endfrequenz (MHz):</translation>
     </message>
     <message>
         <source>Start frequency (kHz):</source>
@@ -7415,7 +7499,7 @@ für USB-Funkgeräte</translation>
     <message>
         <location filename="../qml/TextEditMenu.qml" line="118"/>
         <source>Undo</source>
-        <translation>Rückgängig</translation>
+        <translation>rückgängig machen</translation>
     </message>
     <message>
         <location filename="../qml/TextEditMenu.qml" line="123"/>
@@ -7440,7 +7524,8 @@ für USB-Funkgeräte</translation>
     <message>
         <location filename="../qml/TextEditMenu.qml" line="144"/>
         <source>Delete</source>
-        <translation type="unfinished">Löschen</translation>
+        <translatorcomment>done</translatorcomment>
+        <translation>Löschen</translation>
     </message>
     <message>
         <location filename="../qml/TextEditMenu.qml" line="152"/>
@@ -7471,7 +7556,7 @@ für USB-Funkgeräte</translation>
     <message>
         <location filename="../src/radio/kenwoodserver.cpp" line="21"/>
         <source>Could not use TCP port %1 on %2: %3</source>
-        <translation>TCP-Port %1 auf %2 konnte nicht verwendet werden: %3</translation>
+        <translation>TCP-Port %1 auf %2 %3 konnte nicht verwendet werden</translation>
     </message>
 </context>
 <context>
@@ -7494,22 +7579,22 @@ für USB-Funkgeräte</translation>
     <message>
         <location filename="../src/radio/yaesuserver.cpp" line="93"/>
         <source>Could not use UDP port %1 (control) on %2: %3</source>
-        <translation>UDP-Port %1 (Steuerung) auf %2 konnte nicht verwendet werden: %3</translation>
+        <translation>UDP-Port %1 (Steuerung) auf %2 %3 konnte nicht verwendet werden</translation>
     </message>
     <message>
         <location filename="../src/radio/yaesuserver.cpp" line="99"/>
         <source>Could not use UDP port %1 (CAT) on %2: %3</source>
-        <translation>UDP-Port %1 (CAT) auf %2 konnte nicht verwendet werden: %3</translation>
+        <translation>UDP-Port %1 (CAT) auf %2  %3 konnte nicht verwendet werden</translation>
     </message>
     <message>
         <location filename="../src/radio/yaesuserver.cpp" line="105"/>
         <source>Could not use UDP port %1 (audio) on %2: %3</source>
-        <translation>UDP-Port %1 (Audio) auf %2 konnte nicht verwendet werden: %3</translation>
+        <translation>UDP-Port %1 (Audio) auf %2 %3 konnte nicht verwendet werden</translation>
     </message>
     <message>
         <location filename="../src/radio/yaesuserver.cpp" line="111"/>
         <source>Could not use UDP port %1 (scope) on %2: %3</source>
-        <translation>UDP-Port %1 (Scope) auf %2 konnte nicht verwendet werden: %3</translation>
+        <translation>UDP-Port %1 (Scope) auf %2 %3 konnte nicht verwendet werden</translation>
     </message>
 </context>
 </TS>
