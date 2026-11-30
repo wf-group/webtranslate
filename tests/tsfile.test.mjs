@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTs, serializeTs, escapeXml, unescapeXml, isObsolete, stats } from '../site/lib/tsfile.js';
+import { parseTs, serializeTs, serializeSubset, escapeXml, unescapeXml, isObsolete, stats } from '../site/lib/tsfile.js';
+import { makeSectionResolver, listSections } from '../site/lib/sections.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tsDir = join(root, 'site', 'data', 'translations');
@@ -96,4 +97,48 @@ test('manifest lists every translation file with correct counts', () => {
     assert.equal(entry.total, s.total, entry.file);
     assert.equal(entry.finished, s.finished, entry.file);
   }
+});
+
+const sectionsDef = JSON.parse(readFileSync(join(root, 'site', 'data', 'sections.json'), 'utf8'));
+const sectionOf = makeSectionResolver(sectionsDef);
+const sectionIds = listSections(sectionsDef).map((s) => s.id);
+
+test('section ids are unique and usable in file names', () => {
+  assert.equal(new Set(sectionIds).size, sectionIds.length);
+  for (const id of sectionIds) assert.match(id, /^[a-z0-9_]+$/);
+});
+
+for (const file of files) {
+  const text = readFileSync(join(tsDir, file), 'utf8');
+
+  test(`${file}: a subset with every message reproduces the file`, () => {
+    assert.equal(serializeSubset(parseTs(text), () => true, new Map()), text);
+  });
+
+  test(`${file}: section files partition the active strings`, () => {
+    const doc = parseTs(text);
+    const seen = new Map();
+    for (const id of sectionIds) {
+      const part = parseTs(serializeSubset(doc, (m) => !isObsolete(m) && sectionOf(m) === id, new Map(), { file, section: id, base: 'abc' }));
+      assert.equal(part.meta.section, id);
+      for (const m of part.messages) {
+        assert.ok(!seen.has(m.key), `${m.key} in two sections`);
+        seen.set(m.key, id);
+        assert.deepEqual(m.forms, doc.messages.find((x) => x.key === m.key).forms);
+      }
+    }
+    const active = doc.messages.filter((m) => !isObsolete(m));
+    assert.equal(seen.size, active.length);
+    for (const s of sectionIds.filter((id) => id !== sectionsDef.fallback.id)) {
+      // Every configured section exists in at least the reference-sized files.
+      if (active.length > 1000) assert.ok([...seen.values()].includes(s), `section ${s} is empty in ${file}`);
+    }
+  });
+}
+
+test('section file metadata is recorded and sanitized', () => {
+  const doc = parseTs(sampleText);
+  const out = serializeSubset(doc, (m) => sectionOf(m) === 'debug', new Map(), { file: 'wfview_de.ts', section: 'debug', note: 'a b--c>' });
+  assert.match(out, /^<\?xml[^\n]*\n<!DOCTYPE TS>\n<!-- webtranslate file=wfview_de\.ts section=debug note=a_b_c_ -->\n<TS /);
+  assert.deepEqual(parseTs(out).meta, { file: 'wfview_de.ts', section: 'debug', note: 'a_b_c_' });
 });

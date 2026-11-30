@@ -15,19 +15,20 @@
         <span class="sr-only">Language</span>
         <select id="lang" aria-label="Language"><option>Loading…</option></select>
       </label>
-      <div class="progress" id="progress" hidden>
-        <div class="meter"><div class="meter-fill" id="meter"></div></div>
-        <span id="progress-text"></span>
-      </div>
+      <label class="section">
+        <span class="sr-only">Section</span>
+        <select id="section" aria-label="Section" disabled><option>Choose a language first</option></select>
+      </label>
       <div class="actions">
         <button type="button" id="import-btn" title="Load a .ts file you exported earlier">Import…</button>
-        <button type="button" id="export-btn" class="primary" title="Download the translation file (Ctrl+S)">Export</button>
+        <button type="button" id="export-section-btn" class="primary" title="Download this section's translation file (Ctrl+S)">Export Section</button>
+        <button type="button" id="export-all-btn" title="Download a file for each section you changed (Ctrl+Shift+S)">Export All</button>
         <button type="button" id="help-btn" class="icon" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
       </div>
       <input type="file" id="import-file" accept=".ts,application/xml,text/xml" hidden>
     </div>
     <div class="bar-row filters" id="filters" hidden>
-      <input type="search" id="search" placeholder="Search source, translation, notes…  ( / )" aria-label="Search">
+      <input type="search" id="search" placeholder="Search this section…  ( / )" aria-label="Search this section">
       <select id="status-filter" aria-label="Status filter">
         <option value="all">All strings</option>
         <option value="todo">To do (untranslated or needs review)</option>
@@ -37,8 +38,13 @@
         <option value="changed">Changed by me</option>
         <option value="warn">With warnings</option>
       </select>
-      <select id="context-filter" aria-label="Context filter"><option value="">All contexts</option></select>
       <label class="check"><input type="checkbox" id="show-obsolete"> Show removed strings</label>
+    </div>
+    <div class="bar-row" id="progress-row" hidden>
+      <div class="progress" id="progress">
+        <div class="meter"><div class="meter-fill" id="meter"></div></div>
+        <span id="progress-text"></span>
+      </div>
       <span class="hint" id="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> done &amp; next · <kbd>Enter</kbd> next · <kbd>Esc</kbd> undo · <kbd>?</kbd> all keys</span>
     </div>
   </header>
@@ -52,7 +58,7 @@
       </thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="empty" id="no-match" hidden>No strings match this filter.</p>
+    <p class="empty" id="no-match" hidden>No strings in this section match this filter.</p>
   </main>
 
   <footer class="foot" id="foot"></footer>
@@ -70,6 +76,7 @@
       <dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Next / previous box</dd>
       <dt><kbd>Alt</kbd>+<kbd>↓</kbd> / <kbd>Alt</kbd>+<kbd>↑</kbd></dt><dd>Next / previous string</dd>
       <dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></dt><dd>Skip to the next string that needs work without marking this one done</dd>
+      <dt><kbd>Alt</kbd>+<kbd>PgDn</kbd> / <kbd>Alt</kbd>+<kbd>PgUp</kbd></dt><dd>Next / previous section (works anywhere)</dd>
       <dt><kbd>Ctrl</kbd>+<kbd>B</kbd></dt><dd>Copy the original text into the box</dd>
       <dt><kbd>Alt</kbd>+<kbd>R</kbd></dt><dd>Switch between “Done” and “Needs review”</dd>
       <dt><kbd>Alt</kbd>+<kbd>M</kbd></dt><dd>Go to the translator note (press again, <kbd>Enter</kbd> or <kbd>Esc</kbd> to return)</dd>
@@ -81,17 +88,30 @@
       <dt><kbd>n</kbd></dt><dd>Next string that needs work</dd>
       <dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Next / previous string</dd>
       <dt><kbd>Enter</kbd> or <kbd>i</kbd></dt><dd>Go back to the last string you were on</dd>
-      <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>Export the translation file</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>Export this section</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></dt><dd>Export all sections you changed</dd>
       <dt><kbd>?</kbd></dt><dd>This help</dd>
     </dl>
     <form method="dialog"><button class="primary" autofocus>Close</button></form>
   </dialog>
 
+  <dialog id="export-all-dialog" aria-labelledby="export-all-title">
+    <h2 id="export-all-title">Export all changed sections</h2>
+    <p>Each section is saved as its own file. Untick any section you're still working on. Your work stays saved in this browser either way.</p>
+    <div class="section-picks" id="export-all-list" role="group" aria-label="Sections to export"></div>
+    <p class="muted small">If your browser asks whether this site may download multiple files, choose Allow.</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button value="cancel">Cancel</button></form>
+      <button type="button" class="primary" id="export-all-go">Download</button>
+    </div>
+  </dialog>
+
   <dialog id="export-dialog" aria-labelledby="export-title">
     <h2 id="export-title">Translation exported</h2>
     <p id="export-file-line"></p>
+    <ul class="file-list" id="export-file-list"></ul>
     <ol class="steps">
-      <li>Find the downloaded file (usually in your Downloads folder).</li>
+      <li>Find the downloaded <span id="export-files-word">file</span> (usually in your Downloads folder).</li>
       <li id="export-send-line"></li>
       <li>Your work is also saved in this browser, so you can come back and keep going.</li>
     </ol>

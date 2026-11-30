@@ -1,7 +1,8 @@
 name: Sync translations from wfview
 
 # Run by hand from the Actions tab: pulls translations/*.ts from wfview,
-# rebuilds the manifest, commits if anything changed, then redeploys Pages.
+# rebuilds the manifest and sections (Settings pages are read from qml/),
+# commits if anything changed, then redeploys Pages.
 
 on:
   workflow_dispatch:
@@ -36,7 +37,9 @@ jobs:
           repository: ${{ env.UPSTREAM_REPO }}
           ref: ${{ inputs.ref }}
           path: upstream
-          sparse-checkout: translations
+          sparse-checkout: |
+            translations
+            qml
           persist-credentials: false
 
       - uses: actions/setup-node@v5
@@ -57,16 +60,20 @@ jobs:
             --repo "$UPSTREAM_REPO" \
             --ref "$UPSTREAM_REF" \
             --sha "$(git -C upstream rev-parse HEAD)" \
-            --date "$(git -C upstream log -1 --format=%cI)"
+            --date "$(git -C upstream log -1 --format=%cI)" \
+            --source-dir upstream
           rm -rf upstream
 
       - name: Test
-        run: node --test 'tests/*.test.mjs'
+        run: |
+          node --test 'tests/*.test.mjs'
+          python3 -m unittest discover -s tests
 
       - name: Commit
         id: commit
         run: |
           git add -A site/data
+          git diff --cached --quiet -- site/data/sections.json || echo "Sections changed; see site/data/sections.json." >> "$GITHUB_STEP_SUMMARY"
           if git diff --cached --quiet; then
             echo "Translations already up to date."
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -126,8 +126,15 @@ export function parseTs(text) {
       end: m.index + m[0].length,
     });
   }
+  const meta = {};
+  const note = text.slice(0, tsTag.index).match(/<!--\s*webtranslate\b([\s\S]*?)-->/);
+  if (note) for (const kv of note[1].matchAll(/([\w-]+)=(\S+)/g)) meta[kv[1]] = kv[2];
+
   return {
     text,
+    tsStart: tsTag.index,
+    tsOpenEnd: tsTag.index + tsTag[0].length,
+    meta,
     language: tsAttrs.language ?? '',
     sourceLanguage: tsAttrs.sourcelanguage ?? '',
     version: tsAttrs.version ?? '',
@@ -189,6 +196,35 @@ export function serializeTs(doc, changes) {
     pos = msg.end;
   }
   return out + doc.text.slice(pos);
+}
+
+/**
+ * Write a .ts file holding only some of the document's messages, grouped in
+ * their contexts, in lupdate's layout. Unchanged messages are copied verbatim.
+ * @param include msg => boolean
+ * @param meta optional { key: value } recorded in a leading XML comment
+ */
+export function serializeSubset(doc, include, changes, meta = null) {
+  let out = doc.text.slice(0, doc.tsStart);
+  if (meta) {
+    const pairs = Object.entries(meta).map(([k, v]) => `${k}=${String(v).replace(/\s|--|>/g, '_')}`);
+    out += `<!-- webtranslate ${pairs.join(' ')} -->\n`;
+  }
+  out += doc.text.slice(doc.tsStart, doc.tsOpenEnd) + '\n';
+  let open = null;
+  for (const msg of doc.messages) {
+    if (!include(msg)) continue;
+    if (msg.context !== open) {
+      if (open !== null) out += '</context>\n';
+      out += `<context>\n    <name>${escapeXml(msg.context)}</name>\n`;
+      open = msg.context;
+    }
+    const block = doc.text.slice(msg.start, msg.end);
+    const ch = changes.get(msg.key);
+    out += `    ${ch ? rewriteMessage(block, msg, ch) : block}\n`;
+  }
+  if (open !== null) out += '</context>\n';
+  return out + '</TS>\n';
 }
 
 /** Most common number of plural forms among this file's numerus messages, or 0 if unknown. */

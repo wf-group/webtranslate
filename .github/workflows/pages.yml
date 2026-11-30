@@ -34,7 +34,9 @@ jobs:
           node-version: 22
 
       - name: Test
-        run: node --test 'tests/*.test.mjs'
+        run: |
+          node --test 'tests/*.test.mjs'
+          python3 -m unittest discover -s tests
 
       - uses: actions/configure-pages@v5
 

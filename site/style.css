@@ -95,8 +95,10 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 }
 .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .bar h1 { font-size: 1.05rem; margin: 0; white-space: nowrap; }
-.lang select { max-width: 28rem; font-weight: 600; }
-.progress { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 18rem; min-width: 0; font-size: 0.85rem; color: var(--muted); }
+.lang select { max-width: 22rem; font-weight: 600; }
+.section select { max-width: 30rem; font-weight: 600; }
+.section select:disabled { font-weight: 400; color: var(--muted); }
+.progress { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 30rem; min-width: 0; font-size: 0.85rem; color: var(--muted); }
 .meter { flex: 0 0 8rem; height: 0.5rem; border-radius: 99px; background: var(--line); overflow: hidden; }
 .meter-fill { height: 100%; width: 0; background: var(--done); transition: width 0.2s; }
 .actions { display: flex; gap: 0.5rem; margin-left: auto; }
@@ -257,6 +259,26 @@ dialog h3 { margin: 1rem 0 0.4rem; font-size: 0.85rem; text-transform: uppercase
 .keys dt { white-space: nowrap; }
 .keys dd { margin: 0; }
 .steps { padding-left: 1.2rem; }
+.small { font-size: 0.85rem; }
+button:disabled { opacity: 0.5; cursor: default; }
+.file-list { margin: 0 0 0.5rem; padding-left: 1.2rem; font-size: 0.9rem; }
+.file-list b { font-family: var(--mono); font-weight: 600; font-size: 0.85rem; }
+.section-picks { display: grid; gap: 0.35rem; max-height: 50vh; overflow: auto; margin: 0.75rem 0; }
+.pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.pick:has(input:checked) { border-color: var(--accent); background: var(--active); }
+.pick input { grid-row: span 3; margin: 0; align-self: center; }
+.pick-title { font-weight: 600; }
+.pick-detail { font-size: 0.85rem; color: var(--muted); }
+.pick-file { font: 0.78rem var(--mono); color: var(--muted); }
 .field { display: grid; gap: 0.25rem; margin: 0.75rem 0; font-size: 0.9rem; }
 .field textarea { font: 0.85rem var(--mono); field-sizing: fixed; }
 .dialog-actions { display: flex; gap: 0.5rem; justify-content: flex-end; align-items: center; margin-top: 1rem; }

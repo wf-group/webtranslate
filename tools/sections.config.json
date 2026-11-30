@@ -1,0 +1,70 @@
+{
+  "_comment": [
+    "Groups wfview's Qt contexts into sections that translators work on one at a time.",
+    "Each section exports to wfview_<lang>_<id>.ts. A context not listed here goes to the fallback section.",
+    "splitFile + pageMarker: strings whose first location is in splitFile are split into one section per",
+    "page, using the marker comments in that file (read at sync time). Other strings stay in the base section.",
+    "After editing, run: node tools/build-manifest.mjs --source-dir <path to wfview checkout>"
+  ],
+  "sections": [
+    {
+      "id": "main_window",
+      "title": "Main window",
+      "contexts": ["MainWindow", "TextEditMenu", "LanguageChooser"]
+    },
+    {
+      "id": "receiver",
+      "title": "Receiver and meters",
+      "contexts": ["Receiver", "MeterChoiceMenu", "MeterItem", "MeterPanel", "MeterPopoutWindow"]
+    },
+    {
+      "id": "messages",
+      "title": "Status and error messages",
+      "contexts": ["MainController", "QObject", "icomServer", "kenwoodServer", "yaesuServer", "vspHandler"]
+    },
+    {
+      "id": "setup",
+      "title": "First-time setup",
+      "contexts": ["FirstTimeSetup", "SelectRadio"]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "baseTitle": "General",
+      "contexts": ["Settings", "SettingsController", "ServerUsersModel"],
+      "splitFile": "qml/Settings.qml",
+      "pageMarker": "^\\s*//\\s*Page\\s+\\d+:\\s*(.+?)\\s*$"
+    },
+    {
+      "id": "audio",
+      "title": "Audio processing",
+      "contexts": ["AudioProcessing"]
+    },
+    {
+      "id": "memories",
+      "title": "Memories and repeaters",
+      "contexts": ["Memories", "MemoriesModel", "RepeaterSetup"]
+    },
+    {
+      "id": "cw",
+      "title": "CW and macros",
+      "contexts": ["CWSender", "MacroEditor"]
+    },
+    {
+      "id": "controllers",
+      "title": "Controllers",
+      "contexts": ["ControllerSettings"]
+    },
+    {
+      "id": "rig_creator",
+      "title": "Rig creator",
+      "contexts": ["RigCreator", "RigCreatorController", "IniStore"]
+    },
+    {
+      "id": "debug",
+      "title": "Debug and logging",
+      "contexts": ["Debug", "LoggingWindow", "McpController"]
+    }
+  ],
+  "fallback": { "id": "other", "title": "Other" }
+}

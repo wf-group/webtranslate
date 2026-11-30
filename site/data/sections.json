@@ -1,0 +1,170 @@
+{
+  "sections": [
+    {
+      "id": "main_window",
+      "title": "Main window",
+      "contexts": [
+        "MainWindow",
+        "TextEditMenu",
+        "LanguageChooser"
+      ]
+    },
+    {
+      "id": "receiver",
+      "title": "Receiver and meters",
+      "contexts": [
+        "Receiver",
+        "MeterChoiceMenu",
+        "MeterItem",
+        "MeterPanel",
+        "MeterPopoutWindow"
+      ]
+    },
+    {
+      "id": "messages",
+      "title": "Status and error messages",
+      "contexts": [
+        "MainController",
+        "QObject",
+        "icomServer",
+        "kenwoodServer",
+        "yaesuServer",
+        "vspHandler"
+      ]
+    },
+    {
+      "id": "setup",
+      "title": "First-time setup",
+      "contexts": [
+        "FirstTimeSetup",
+        "SelectRadio"
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "contexts": [
+        "Settings",
+        "SettingsController",
+        "ServerUsersModel"
+      ],
+      "baseTitle": "General",
+      "splitFile": "qml/Settings.qml",
+      "pages": [
+        {
+          "id": "radio_access",
+          "title": "Radio Access",
+          "from": 792
+        },
+        {
+          "id": "user_interface",
+          "title": "User Interface",
+          "from": 1624
+        },
+        {
+          "id": "ui_colors",
+          "title": "UI Colors",
+          "from": 2206
+        },
+        {
+          "id": "radio_settings",
+          "title": "Radio Settings",
+          "from": 2413
+        },
+        {
+          "id": "radio_server",
+          "title": "Radio Server",
+          "from": 2691
+        },
+        {
+          "id": "external_control",
+          "title": "External Control",
+          "from": 3064
+        },
+        {
+          "id": "controllers",
+          "title": "Controllers",
+          "from": 3257
+        },
+        {
+          "id": "dx_cluster",
+          "title": "DX Cluster",
+          "from": 3302
+        },
+        {
+          "id": "shortcuts",
+          "title": "Shortcuts",
+          "from": 3726
+        },
+        {
+          "id": "macros",
+          "title": "Macros",
+          "from": 3936
+        },
+        {
+          "id": "experimental",
+          "title": "Experimental",
+          "from": 4067
+        },
+        {
+          "id": "audio_processing",
+          "title": "Audio Processing",
+          "from": 4347
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Audio processing",
+      "contexts": [
+        "AudioProcessing"
+      ]
+    },
+    {
+      "id": "memories",
+      "title": "Memories and repeaters",
+      "contexts": [
+        "Memories",
+        "MemoriesModel",
+        "RepeaterSetup"
+      ]
+    },
+    {
+      "id": "cw",
+      "title": "CW and macros",
+      "contexts": [
+        "CWSender",
+        "MacroEditor"
+      ]
+    },
+    {
+      "id": "controllers",
+      "title": "Controllers",
+      "contexts": [
+        "ControllerSettings"
+      ]
+    },
+    {
+      "id": "rig_creator",
+      "title": "Rig creator",
+      "contexts": [
+        "RigCreator",
+        "RigCreatorController",
+        "IniStore"
+      ]
+    },
+    {
+      "id": "debug",
+      "title": "Debug and logging",
+      "contexts": [
+        "Debug",
+        "LoggingWindow",
+        "McpController"
+      ]
+    }
+  ],
+  "fallback": {
+    "id": "other",
+    "title": "Other"
+  }
+}

@@ -1,5 +1,6 @@
-import { parseTs, serializeTs, isObsolete, detectPluralCount } from './lib/tsfile.js';
+import { parseTs, serializeSubset, isObsolete, detectPluralCount } from './lib/tsfile.js';
 import { pluralInfo } from './lib/plural.js';
+import { makeSectionResolver, listSections } from './lib/sections.js';
 import config from './config.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,6 +12,10 @@ const S = {
   entry: null,
   doc: null,
   plural: null,
+  sectionOf: null, // msg => section id
+  allSections: [], // [{ id, title }] from sections.json, in order
+  sections: [], // the ones with strings in the loaded file
+  section: null, // id of the section being worked on
   rows: [], // every message in file order
   byKey: new Map(),
   nav: [], // editable rows currently shown, in order
@@ -37,7 +42,7 @@ function makeRow(m) {
   const forms = [...m.forms];
   if (m.numerus && editable) while (forms.length < S.plural.count) forms.push('');
   const orig = { forms, unfinished: m.type === 'unfinished', comment: m.translatorcomment ?? '' };
-  return { m, editable, orig, cur: clone(orig), touched: false, warnings: [], el: null, navIdx: -1 };
+  return { m, editable, section: S.sectionOf(m), orig, cur: clone(orig), touched: false, warnings: [], el: null, navIdx: -1 };
 }
 
 /* ---------- warnings ---------- */
@@ -181,7 +186,7 @@ function fit(ta) {
 
 function rowMatches(r, f) {
   if (!r.editable && !f.obsolete) return false;
-  if (f.context && r.m.context !== f.context) return false;
+  if (r.section !== S.section) return false;
   if (f.status !== 'all') {
     if (!r.editable) return false;
     const st = statusOf(r.cur);
@@ -202,7 +207,6 @@ function render() {
   const f = {
     q: $('search').value.trim().toLowerCase(),
     status: $('status-filter').value,
-    context: $('context-filter').value,
     obsolete: $('show-obsolete').checked,
   };
   for (const r of S.rows) { r.el = null; r.navIdx = -1; }
@@ -231,22 +235,42 @@ function render() {
   $('no-match').hidden = view.length !== 0;
 }
 
-function updateProgress() {
-  const n = { done: 0, review: 0, untranslated: 0, changed: 0, warn: 0 };
-  let total = 0;
+/** Per-section counts: Map<id, { total, done, review, untranslated, changed }>. */
+function sectionCounts() {
+  const out = new Map(S.sections.map((s) => [s.id, { total: 0, done: 0, review: 0, untranslated: 0, changed: 0 }]));
   for (const r of S.rows) {
     if (!r.editable) continue;
-    total++;
-    n[statusOf(r.cur)]++;
-    if (isChanged(r)) n.changed++;
+    const c = out.get(r.section);
+    c.total++;
+    c[statusOf(r.cur)]++;
+    if (isChanged(r)) c.changed++;
   }
-  const pct = total ? Math.round((n.done / total) * 100) : 0;
+  return out;
+}
+
+function sectionLabel(s, c) {
+  const state = c.done === c.total ? ' ✓' : '';
+  return `${s.title} — ${c.done}/${c.total} done${c.changed ? ` · ${c.changed} edited` : ''}${state}`;
+}
+
+function updateProgress() {
+  const all = sectionCounts();
+  for (const opt of $('section').options) {
+    const s = S.sections.find((x) => x.id === opt.value);
+    if (s) opt.textContent = sectionLabel(s, all.get(s.id));
+  }
+  const n = all.get(S.section);
+  let langDone = 0, langTotal = 0;
+  for (const c of all.values()) { langDone += c.done; langTotal += c.total; }
+
+  const pct = n.total ? Math.round((n.done / n.total) * 100) : 0;
   $('meter').style.width = `${pct}%`;
   $('progress-text').textContent =
-    `${n.done} of ${total} done (${pct}%) · ${n.review} need review · ${n.untranslated} untranslated · ${n.changed} changed by you`;
-  $('progress').hidden = false;
+    `This section: ${n.done} of ${n.total} done (${pct}%) · ${n.review} need review · ${n.untranslated} untranslated · ` +
+    `${n.changed} changed by you  —  whole language: ${langDone} of ${langTotal} (${langTotal ? Math.round((langDone / langTotal) * 100) : 0}%)`;
+  $('progress-row').hidden = false;
 
-  const counts = { all: total, todo: n.review + n.untranslated, untranslated: n.untranslated,
+  const counts = { all: n.total, todo: n.review + n.untranslated, untranslated: n.untranslated,
     review: n.review, done: n.done, changed: n.changed };
   for (const opt of $('status-filter').options) {
     opt.dataset.base ??= opt.textContent;
@@ -298,7 +322,12 @@ function neighbour(r, dir) {
 
 function moveRow(r, dir, { focus = true } = {}) {
   const next = neighbour(r, dir);
-  if (!next) { toast(dir > 0 ? 'That was the last string in this view.' : 'This is the first string in this view.'); return; }
+  if (!next) {
+    toast(dir > 0
+      ? 'That was the last string in this section. Alt+PgDn goes to the next section.'
+      : 'This is the first string in this section.');
+    return;
+  }
   focus ? focusRow(next, dir < 0 ? 'last' : 0) : highlightRow(next);
 }
 
@@ -314,7 +343,22 @@ function nextTodo(r, { focus = true } = {}) {
       return;
     }
   }
-  toast(n ? 'Nothing left to do in this view.' : 'No strings in this view.');
+  const filtered = $('search').value.trim() || $('status-filter').value !== 'all';
+  toast(!n ? 'No strings here.'
+    : filtered ? 'Nothing left to do among the strings shown.'
+    : 'Everything in this section is done. Alt+PgDn goes to the next section.', 5000);
+}
+
+function stepSection(dir) {
+  const i = S.sections.findIndex((s) => s.id === S.section);
+  const next = S.sections[i + dir];
+  if (!next) { toast(dir > 0 ? 'This is the last section.' : 'This is the first section.'); return; }
+  setSection(next.id);
+  toast(next.title, 1500);
+  if (S.nav.length) {
+    const todo = S.nav.find((r) => statusOf(r.cur) !== 'done');
+    focusRow(todo ?? S.nav[0]);
+  }
 }
 
 function nextField(ta, r) {
@@ -478,7 +522,17 @@ function wireGrid() {
 function wireGlobalKeys() {
   document.addEventListener('keydown', (e) => {
     const ctrl = e.ctrlKey || e.metaKey;
-    if (ctrl && !e.shiftKey && !e.altKey && e.code === 'KeyS') { e.preventDefault(); exportFile(); return; }
+    if (ctrl && !e.altKey && e.code === 'KeyS') {
+      e.preventDefault();
+      if (!document.querySelector('dialog[open]')) e.shiftKey ? openExportAll() : exportSection();
+      return;
+    }
+    if (e.altKey && !ctrl && !e.shiftKey && (e.key === 'PageDown' || e.key === 'PageUp')) {
+      if (!S.doc || document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      stepSection(e.key === 'PageDown' ? 1 : -1);
+      return;
+    }
     if (e.defaultPrevented || ctrl || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, button, a, [contenteditable], dialog')) return;
     if (!S.doc) return;
@@ -516,7 +570,8 @@ function wireFilters() {
       if (S.active?.el) focusRow(S.active); else search.blur();
     }
   });
-  for (const id of ['status-filter', 'context-filter', 'show-obsolete']) $(id).addEventListener('change', render);
+  for (const id of ['status-filter', 'show-obsolete']) $(id).addEventListener('change', render);
+  $('section').addEventListener('change', (e) => setSection(e.target.value));
 }
 
 /* ---------- persistence ---------- */
@@ -580,20 +635,107 @@ function langName(code) {
   return { en, native };
 }
 
-function exportSummary() {
-  const up = S.manifest.upstream;
-  const changed = S.rows.filter(isChanged);
+const sectionFileName = (id) => `wfview_${S.entry.code}_${id}.ts`;
+const sectionTitle = (id) => S.sections.find((s) => s.id === id)?.title ?? id;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function sectionChanges(id) {
+  const rows = S.rows.filter((r) => r.section === id && isChanged(r));
   const by = { done: 0, review: 0, untranslated: 0 };
   let notes = 0;
-  for (const r of changed) {
+  for (const r of rows) {
     by[statusOf(r.cur)]++;
     if (r.cur.comment !== r.orig.comment) notes++;
   }
+  return { rows, by, notes };
+}
+
+function describeChanges({ rows, by }) {
+  const parts = [];
+  if (by.done) parts.push(`${by.done} done`);
+  if (by.review) parts.push(`${by.review} need${by.review === 1 ? 's' : ''} review`);
+  if (by.untranslated) parts.push(`${by.untranslated} cleared`);
+  return `${plural(rows.length, 'string')} changed${parts.length ? ` (${parts.join(', ')})` : ''}`;
+}
+
+/** Builds the .ts text for one section: all of its strings, with this browser's edits. */
+function buildSectionFile(id) {
+  const changes = new Map();
+  for (const r of S.rows) {
+    if (r.section === id && isChanged(r)) {
+      changes.set(r.m.key, { forms: r.cur.forms, unfinished: r.cur.unfinished, comment: r.cur.comment });
+    }
+  }
+  return serializeSubset(S.doc, (m) => !isObsolete(m) && S.sectionOf(m) === id, changes, {
+    file: S.entry.file,
+    section: id,
+    base: S.manifest.upstream.sha,
+    exported: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+  });
+}
+
+function download(text, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/xml' }));
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+
+let lastExport = [];
+
+async function exportSections(ids) {
+  flushSave();
+  for (const [i, id] of ids.entries()) {
+    if (i) await new Promise((res) => setTimeout(res, 350)); // browsers drop rapid back-to-back downloads
+    download(buildSectionFile(id), sectionFileName(id));
+  }
+  lastExport = ids.map((id) => ({ id, ...sectionChanges(id) }));
+  showExportDone();
+}
+
+function exportSection() {
+  if (!S.doc) return;
+  const ch = sectionChanges(S.section);
+  if (!ch.rows.length && !confirm(`You haven't changed anything in “${sectionTitle(S.section)}”. Export it anyway?`)) return;
+  exportSections([S.section]);
+}
+
+function openExportAll() {
+  if (!S.doc) return;
+  flushSave();
+  const changed = S.sections.map((s) => ({ s, ch: sectionChanges(s.id) })).filter(({ ch }) => ch.rows.length);
+  if (!changed.length) { toast("You haven't changed anything yet, so there's nothing to export."); return; }
+  $('export-all-list').innerHTML = changed.map(({ s, ch }) => `
+    <label class="pick">
+      <input type="checkbox" value="${esc(s.id)}" checked>
+      <span class="pick-title">${esc(s.title)}${s.id === S.section ? ' <span class="muted">(current)</span>' : ''}</span>
+      <span class="pick-detail">${esc(describeChanges(ch))}</span>
+      <span class="pick-file">${esc(sectionFileName(s.id))}</span>
+    </label>`).join('');
+  updateExportAllButton();
+  $('export-all-dialog').showModal();
+  $('export-all-go').focus();
+}
+
+function updateExportAllButton() {
+  const n = $('export-all-list').querySelectorAll('input:checked').length;
+  const btn = $('export-all-go');
+  btn.textContent = n ? `Download ${plural(n, 'file')}` : 'Download';
+  btn.disabled = n === 0;
+}
+
+function exportSummary() {
+  const up = S.manifest.upstream;
   const credit = $('credit-name').value.trim();
+  const notes = lastExport.reduce((n, x) => n + x.notes, 0);
   const lines = [
-    `wfview translation update: ${langName(S.entry.code).en} (${S.entry.code}), file ${S.entry.file}`,
+    `wfview translation update: ${langName(S.entry.code).en} (${S.entry.code}), for ${S.entry.file}`,
     `Based on ${up.repo} ${up.ref} @ ${up.sha.slice(0, 9)}${up.date ? ` (${up.date.slice(0, 10)})` : ''}`,
-    `Strings changed: ${changed.length} (${by.done} done, ${by.review} need review${by.untranslated ? `, ${by.untranslated} cleared` : ''})`,
+    `Files:`,
+    ...lastExport.map((x) => `  ${sectionFileName(x.id)}: ${sectionTitle(x.id)}, ${describeChanges(x)}`),
   ];
   if (notes) lines.push(`Translator notes added or changed: ${notes}`);
   if (credit) lines.push(`Please credit: ${credit}`);
@@ -606,35 +748,25 @@ function refreshExportDialog() {
   const mail = $('mailto');
   if (config.contactEmail) {
     const subject = `wfview translation: ${langName(S.entry.code).en} (${S.entry.code})`;
-    const body = `${summary}\n\n(The file ${S.entry.file} is attached.)\n`;
+    const names = lastExport.map((x) => sectionFileName(x.id)).join(', ');
+    const body = `${summary}\n\n(Attached: ${names})\n`;
     mail.href = `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     mail.hidden = false;
   }
 }
 
-function exportFile() {
-  if (!S.doc) return;
-  flushSave();
-  const changes = new Map();
-  for (const r of S.rows) {
-    if (isChanged(r)) changes.set(r.m.key, { forms: r.cur.forms, unfinished: r.cur.unfinished, comment: r.cur.comment });
-  }
-  if (!changes.size && !confirm("You haven't changed anything yet. Export the unchanged file anyway?")) return;
-
-  const blob = new Blob([serializeTs(S.doc, changes)], { type: 'application/xml' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = S.entry.file;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-
-  $('export-file-line').innerHTML =
-    `Saved <b>${esc(S.entry.file)}</b> with ${changes.size} changed string${changes.size === 1 ? '' : 's'}. Keep the file name as it is.`;
+function showExportDone() {
+  const many = lastExport.length > 1;
+  $('export-title').textContent = many ? 'Sections exported' : 'Section exported';
+  $('export-file-line').textContent = `Saved ${plural(lastExport.length, 'file')}. Keep the file names as they are.`;
+  $('export-file-list').innerHTML = lastExport
+    .map((x) => `<li><b>${esc(sectionFileName(x.id))}</b> <span class="muted">${esc(sectionTitle(x.id))}, ${esc(describeChanges(x))}</span></li>`)
+    .join('');
+  $('export-files-word').textContent = many ? 'files' : 'file';
+  const it = many ? 'them' : 'it';
   $('export-send-line').innerHTML = config.contactEmail
-    ? `Email it to ${esc(config.contactName)} at <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a>, with the summary below.`
-    : `Email it to ${esc(config.contactName)}, with the summary below.`;
+    ? `Email ${it} to ${esc(config.contactName)} at <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a>, with the summary below.`
+    : `Email ${it} to ${esc(config.contactName)}, with the summary below.`;
   refreshExportDialog();
   $('export-dialog').showModal();
 }
@@ -647,27 +779,43 @@ async function importFile(file) {
     toast(`Could not read ${file.name}: ${err.message}`, 8000);
     return;
   }
-  // Browsers rename repeat downloads, e.g. "wfview_de (1).ts".
-  const code = file.name.match(/^wfview_(.+?)(?:[ _-]?\(\d+\))?\.ts$/)?.[1];
-  if (code && code !== S.entry.code && S.manifest.files.some((f) => f.code === code)) {
-    if (!confirm(`${file.name} looks like the ${langName(code).en} (${code}) file. Switch to that language and import it there?`)) return;
-    await loadFile(code);
+  // Section files name their target; otherwise go by file name. Browsers rename
+  // repeat downloads ("wfview_de_debug (1).ts"), and codes can contain "_" (zh_CN).
+  let entry = S.manifest.files.find((f) => f.file === doc.meta.file);
+  if (!entry) {
+    entry = [...S.manifest.files]
+      .sort((a, b) => b.code.length - a.code.length)
+      .find((f) => file.name === f.file || new RegExp(`^wfview_${f.code}[_ (.-]`).test(file.name));
+  }
+  if (entry && entry.code !== S.entry.code) {
+    if (!confirm(`${file.name} belongs to ${langName(entry.code).en} (${entry.file}). Switch to that language and import it there?`)) return;
+    await loadFile(entry.code);
   }
 
+  // Take a string from the file only where it differs from wfview's version, so the
+  // untouched strings in a section file can't overwrite newer work in this browser.
   let applied = 0, skipped = 0;
+  const touchedSections = new Map();
   for (const im of doc.messages) {
     if (isObsolete(im)) continue;
     const r = S.byKey.get(im.key);
     if (!r?.editable) { if (im.forms.some((f) => f)) skipped++; continue; }
     const forms = Array.from({ length: r.orig.forms.length }, (_, i) => im.forms[i] ?? '');
     const st = { forms, unfinished: im.type === 'unfinished', comment: im.translatorcomment ?? '' };
-    if (!sameState(st, r.cur)) { r.cur = st; r.touched = true; applied++; }
+    if (sameState(st, r.orig) || sameState(st, r.cur)) continue;
+    r.cur = st;
+    r.touched = true;
+    applied++;
+    touchedSections.set(r.section, (touchedSections.get(r.section) ?? 0) + 1);
   }
-  render();
-  updateProgress();
+  const target = S.sections.some((s) => s.id === doc.meta.section) ? doc.meta.section
+    : touchedSections.size === 1 ? [...touchedSections.keys()][0] : S.section;
+  if (target !== S.section) setSection(target);
+  else { render(); updateProgress(); }
   save();
-  let msg = `Imported ${applied} string${applied === 1 ? '' : 's'} that differ from what you had.`;
-  if (skipped) msg += ` ${skipped} strings in the file no longer exist in wfview and were skipped.`;
+  let msg = `Imported ${plural(applied, 'string')} from ${file.name}`;
+  msg += touchedSections.size > 1 ? ` across ${touchedSections.size} sections.` : '.';
+  if (skipped) msg += ` ${plural(skipped, 'string')} no longer exist in wfview and were skipped.`;
   toast(msg, 7000);
 }
 
@@ -685,12 +833,36 @@ function populateLanguages() {
     items.map(({ f, label }) => `<option value="${esc(f.code)}">${esc(label)}</option>`).join('');
 }
 
-function populateContexts() {
-  const counts = new Map();
-  for (const r of S.rows) if (r.editable) counts.set(r.m.context, (counts.get(r.m.context) ?? 0) + 1);
-  const sel = $('context-filter');
-  sel.innerHTML = '<option value="">All contexts</option>' +
-    [...counts].map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join('');
+function populateSections() {
+  const used = new Set(S.rows.filter((r) => r.editable).map((r) => r.section));
+  S.sections = S.allSections.filter((s) => used.has(s.id));
+  const sel = $('section');
+  sel.innerHTML = S.sections.map((s) => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
+  sel.disabled = false;
+}
+
+const lastSectionKey = () => `${STORE}section:${S.entry.file}`;
+
+function setSection(id, { updateHash = true } = {}) {
+  if (!S.sections.some((s) => s.id === id)) id = S.sections[0].id;
+  flushSave();
+  S.section = id;
+  S.active = null;
+  S.snapshot = null;
+  $('section').value = id;
+  $('search').value = '';
+  try { localStorage.setItem(lastSectionKey(), id); } catch { /* not critical */ }
+  const hash = `#${S.entry.code}/${id}`;
+  if (updateHash && location.hash !== hash) history.replaceState(null, '', hash);
+  document.title = `${sectionTitle(id)} · ${langName(S.entry.code).en} · wfview translations`;
+  render();
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function parseHash() {
+  const [code, section] = decodeURIComponent(location.hash.slice(1)).split('/');
+  return { code, section };
 }
 
 function renderFooter() {
@@ -712,7 +884,7 @@ function renderFooter() {
   });
 }
 
-async function loadFile(code) {
+async function loadFile(code, section) {
   flushSave();
   const entry = S.manifest.files.find((f) => f.code === code);
   if (!entry) return;
@@ -738,15 +910,19 @@ async function loadFile(code) {
   restore();
 
   $('lang').value = code;
-  if (location.hash.slice(1) !== code) history.replaceState(null, '', `#${code}`);
-  document.title = `${langName(code).en} · wfview translations`;
-  $('search').value = '';
-  $('context-filter').value = '';
-  populateContexts();
+  populateSections();
   $('filters').hidden = false;
   $('loading').hidden = true;
-  render();
-  updateProgress();
+  let start = section;
+  if (!S.sections.some((s) => s.id === start)) {
+    try { start = localStorage.getItem(lastSectionKey()); } catch { start = null; }
+  }
+  if (!S.sections.some((s) => s.id === start)) {
+    // First visit: the first section that still has work to do.
+    const counts = sectionCounts();
+    start = (S.sections.find((s) => counts.get(s.id).done < counts.get(s.id).total) ?? S.sections[0]).id;
+  }
+  setSection(start);
   renderFooter();
 }
 
@@ -765,7 +941,14 @@ async function main() {
   wireFilters();
 
   $('help-btn').addEventListener('click', () => $('help-dialog').showModal());
-  $('export-btn').addEventListener('click', exportFile);
+  $('export-section-btn').addEventListener('click', exportSection);
+  $('export-all-btn').addEventListener('click', openExportAll);
+  $('export-all-list').addEventListener('change', updateExportAllButton);
+  $('export-all-go').addEventListener('click', () => {
+    const ids = [...$('export-all-list').querySelectorAll('input:checked')].map((i) => i.value);
+    $('export-all-dialog').close();
+    if (ids.length) exportSections(ids);
+  });
   $('import-btn').addEventListener('click', () => {
     if (!S.doc) { toast('Choose a language first.'); return; }
     $('import-file').click();
@@ -792,14 +975,21 @@ async function main() {
   window.addEventListener('pagehide', flushSave);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); });
   window.addEventListener('hashchange', () => {
-    const code = location.hash.slice(1);
-    if (code && code !== S.entry?.code) loadFile(code);
+    const { code, section } = parseHash();
+    if (!code) return;
+    if (code !== S.entry?.code) loadFile(code, section);
+    else if (section && section !== S.section) setSection(section, { updateHash: false });
   });
 
   try {
-    const res = await fetch('data/manifest.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    S.manifest = await res.json();
+    const [manifest, sections] = await Promise.all(['data/manifest.json', 'data/sections.json'].map(async (url) => {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      return res.json();
+    }));
+    S.manifest = manifest;
+    S.sectionOf = makeSectionResolver(sections);
+    S.allSections = listSections(sections);
   } catch (err) {
     $('loading').textContent = `Could not load the list of translations: ${err.message}`;
     return;
@@ -807,9 +997,9 @@ async function main() {
   populateLanguages();
   renderFooter();
 
-  const wanted = location.hash.slice(1);
-  if (S.manifest.files.some((f) => f.code === wanted)) {
-    await loadFile(wanted);
+  const wanted = parseHash();
+  if (S.manifest.files.some((f) => f.code === wanted.code)) {
+    await loadFile(wanted.code, wanted.section);
   } else {
     $('loading').textContent = 'Choose a language at the top to start translating.';
     $('lang').focus();
