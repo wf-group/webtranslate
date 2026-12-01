@@ -2,8 +2,8 @@
   "upstream": {
     "repo": "wf-group/wfview",
     "ref": "main",
-    "sha": "65f10a0f33e1c7a636e37e1235d317d404b01279",
-    "date": "2026-11-30T12:48:52-08:00"
+    "sha": "70397ba964090258235a6c2d1f9c9b0170896b81",
+    "date": "2026-11-30T15:58:31-08:00"
   },
   "files": [
     {
@@ -171,8 +171,8 @@
       "code": "tr",
       "language": "tr_TR",
       "total": 1367,
-      "finished": 735,
-      "unfinished": 632,
+      "finished": 1188,
+      "unfinished": 179,
       "obsolete": 636,
       "pluralForms": 1
     },
