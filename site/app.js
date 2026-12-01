@@ -1004,6 +1004,19 @@ async function main() {
     $('loading').textContent = 'Choose a language at the top to start translating.';
     $('lang').focus();
   }
+  showWelcomeOnce();
+}
+
+function showWelcomeOnce() {
+  const key = `${STORE}welcomed`;
+  try { if (localStorage.getItem(key)) return; } catch { /* storage blocked: show anyway */ }
+  const dlg = $('welcome-dialog');
+  const returnTo = document.activeElement;
+  dlg.addEventListener('close', () => {
+    try { localStorage.setItem(key, '1'); } catch { /* not critical */ }
+    if (returnTo instanceof HTMLElement && returnTo !== document.body) returnTo.focus();
+  }, { once: true });
+  dlg.showModal();
 }
 
 main();

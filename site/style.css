@@ -283,7 +283,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .field textarea { font: 0.85rem var(--mono); field-sizing: fixed; }
 .dialog-actions { display: flex; gap: 0.5rem; justify-content: flex-end; align-items: center; margin-top: 1rem; }
 .dialog-actions form { margin: 0; }
-dialog form[method="dialog"]:only-of-type:last-child { text-align: right; margin-top: 1rem; }
+dialog > form[method="dialog"] { text-align: right; margin-top: 1rem; }
 
 /* ---------- narrow screens ---------- */
 
