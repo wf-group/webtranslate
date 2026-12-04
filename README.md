@@ -5,6 +5,8 @@ without installing Qt Linguist. Translators pick a language and a section,
 edit strings in a table, and export one Qt `.ts` file per section to email to
 the maintainers.
 
+You may access the online translator interface here: [https://wf-group.github.io/webtranslate/](https://wf-group.github.io/webtranslate/)
+
 ## For maintainers
 
 ### Sections
