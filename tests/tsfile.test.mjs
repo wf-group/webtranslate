@@ -38,7 +38,10 @@ const sampleText = readFileSync(join(tsDir, sample), 'utf8');
 
 test('editing one string changes only that message, and re-parses to the same value', () => {
   const doc = parseTs(sampleText);
-  const target = doc.messages.find((m) => !m.numerus && !isObsolete(m) && m.type === 'unfinished');
+  // Prefer an unfinished message, but a fully translated file has none.
+  const active = doc.messages.filter((m) => !m.numerus && !isObsolete(m));
+  const target = active.find((m) => m.type === 'unfinished') ?? active[0];
+  assert.ok(target, `${sample} has no active singular messages`);
   const value = `Tab\tquote" apos' <tag> & amp\nnew line nbsp　ideographic`;
   const out = serializeTs(doc, new Map([[target.key, { forms: [value], unfinished: false, comment: '' }]]));
 
